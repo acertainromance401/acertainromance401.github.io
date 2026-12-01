@@ -619,65 +619,65 @@ export const PROJECTS = [
     ko: {
       name: "STACK112",
       domain: "온디바이스 판례 학습 · 하이브리드 RAG 시스템",
-      status: "App Store 정식 출시 (id6768943423)",
-      lens: "UNDERSTANDING OVER JUDGMENT · 원문을 왜곡하지 않는 AI 학습 도구",
-      hook: "길고 낯선 법원 판례 앞에서 막막한 수험생을 위해, 외부 서버 전송 없이 아이폰 안에서 정확한 조문과 판결 결론을 왜곡 없이 짚어줍니다.",
-      summary: "작은 스마트폰용 AI에게 판례 요약을 전적으로 맡기면 사건 결론(‘기각/인용’)을 누락하거나 없는 근거를 지어냅니다. 36회 검색 대조 실험과 요약 설계도(SummaryEvidencePlanner)를 통해 AI의 환각을 통제하고 원문 핵심을 100% 보존해 스스로 법리를 이해하도록 도왔습니다.",
+      status: "App Store 정식 출시 (id6768943423) · 학사 졸업논문",
+      lens: "OUT → IN · 대법원 판례 → 원문 근거 학습 번역",
+      hook: "길고 낯선 법원 판례 앞에서 막막한 수험생을 위해, 외부 서버 전송 없이 아이폰 안에서 정확한 조문과 원문 위치를 대조하며 학습하도록 번역합니다.",
+      summary: "작은 스마트폰용 1B AI에게 판례 요약을 전적으로 맡기면 ‘소극(불가)’을 ‘변경 가능’으로 뒤집거나 판결 주문을 누락합니다. UX 폴백과 분리된 평가 경로와 SummaryEvidencePlanner를 통해 입력 근거(주문 3/3)와 1B 생성 한계(출력 0/3)를 정량 분리 규명하고, 근거 감사·규칙 폴백으로 안전한 학습 흐름을 출시했습니다.",
       metrics: [
-        "36회 검색 대조 실험: BM25 웜 응답 0.023–0.062s vs 하이브리드 0.545–0.840s",
-        "요약 근거 플래너: 판결 주문(결론) 보존율 0/3 → 3/3 복원 · 입력 토큰 50% 절감",
-        "온디바이스 LLM KV 캐시 버퍼: 258 MiB → ~80 MiB (-69% 감량)"
+        "입력 근거 주문 3/3 확보 (포함률 16.7%→50.0%) · 1B 원시 출력 0/3 및 부정 반전 병목 분리 규명",
+        "36회 검색 대조: BM25 웜 0.023–0.062s vs 하이브리드 0.545–0.840s · 회귀 36/36 통과",
+        "온디바이스 LLM KV 캐시 버퍼: 258 MiB → ~80 MiB (-69%) · 외부 데이터 미수집"
       ],
       specs: [
-        { dt: "출시 상태", dd: "App Store 정식 출시", tag: "[경찰 시험 판례 학습 · 완전 오프라인]" },
-        { dt: "BM25 vs Hybrid 지연", dd: "0.023s vs 0.545s+", tag: "[36회 Ablation 실측]" },
-        { dt: "판결 결론(주문) 보존", dd: "0/3 → 3/3 완벽 복원", tag: "[SummaryEvidencePlanner 실측]" },
-        { dt: "KV 캐시 메모리", dd: "258 → ~80 MiB (-69%)", tag: "[컨텍스트 2,048 토큰 조정]" }
+        { dt: "출시 · 연구", dd: "App Store 출시 · 논문", tag: "[경찰 시험 판례 학습 · 완전 오프라인]" },
+        { dt: "검색 지연 (36회)", dd: "0.023s vs 0.545s+", tag: "[BM25 vs Hybrid RRF 실측]" },
+        { dt: "입력 vs 1B 출력", dd: "입력 3/3 · 출력 0/3", tag: "[SummaryEvidencePlanner 병목 분리 실측]" },
+        { dt: "KV 캐시 · 보안", dd: "258 → ~80 MiB (-69%)", tag: "[SHA-256 검증 · 외부 전송 0]" }
       ],
-      heroCaptionLeft: "STACK112 — 종이 교재 스캔(OCR)부터 판례 검색·근거 요약·오답 복습까지 하나로 이은 학습 흐름",
+      heroCaptionLeft: "STACK112 — 종이 교재 스캔(OCR)부터 판례 검색·원문 근거 대조·함정 OX 복습까지 하나로 이은 학습 번역",
       heroCaptionRight: "SwiftUI + SQLite FTS5(BM25) + E5 Dense Embedding + llama.cpp (Llama 3.2 1B Q4)",
       steps: [
         {
           num: "01",
           title: "문제 정의 — 독서실·지하철에서도 믿고 쓸 수 있는 판례 도우미",
-          plain: "수험생이 찍은 교재 사진과 오답 기록을 클라우드 서버로 보내면 요금과 개인정보 부담이 생기고 통신이 불안정할 때 멈춥니다. 반대로 스마트폰 안에 들어가는 작은 AI(10억 파라미터)는 긴 법률 문장을 읽으면 결론을 빼먹거나 지어내는 치명적인 약점이 있었습니다.",
-          tech: "외부 API 비용 0원, 완전 오프라인 동작을 유지하면서도 법률 도메인에서 절대 타협할 수 없는 ‘판결 주문 및 조문 인용의 정확성’을 보장하는 온디바이스 RAG 시스템을 구축했습니다."
+          plain: "수험생이 찍은 교재 사진과 오답 기록을 클라우드 서버로 보내면 요금과 개인정보 부담이 생기고 통신이 불안정할 때 멈춥니다. 반대로 스마트폰 안에 들어가는 작은 AI(10억 파라미터)는 긴 법률 문장을 읽으면 ‘할 수 없다(소극)’를 ‘할 수 있다’로 뒤집거나 결론을 누락하는 치명적인 약점이 있었습니다.",
+          tech: "초기 FastAPI·PostgreSQL(pgvector) 경로를 검토한 뒤 ADR 0001로 외부 API 비용 0원·완전 오프라인 온디바이스 구조로 전환하고, 법률 도메인에서 절대 타협할 수 없는 ‘원문 근거 추적과 실패 분리 검증’ 시스템을 구축했습니다."
         },
         {
           num: "02",
           title: "작동 원리 — AI 원리(Transformer)를 밑바닥부터 이해하고 쓴 최적화",
           plain: "라이브러리만 가져다 쓰지 않고, 앞서 직접 135줄짜리 Python과 214줄짜리 C++ 코드로 트랜스포머(Attention) 모델을 밑바닥부터 구현해 본 경험을 바탕으로 스마트폰 메모리 병목을 정확히 줄였습니다.",
-          tech: "Llama 3.2 1B Q4_K_M 구동 시 모델 가중치 외에 대화 길이에 비례해 커지는 KV 캐시가 발열과 메모리의 주원인임을 계산해, 컨텍스트 창을 판례 요약 최적 길이인 2,048로 조율함으로써 KV 버퍼를 258 MiB에서 약 80 MiB(-69%)로 줄였습니다.",
+          tech: "Llama 3.2 1B Q4_K_M 구동 시 모델 가중치 외에 대화 길이에 비례해 커지는 KV 캐시가 발열과 메모리의 주원인임을 계산해, 컨텍스트·배치를 조정함으로써 KV 버퍼를 258 MiB에서 약 80 MiB(-69%)로 줄였습니다.",
           bullets: [
-            "유사도 점수 밀집 현상 규명: E5 임베딩에서 127개 판례 코사인 점수가 0.7503–0.8861 좁은 구간에 몰려 있어 기존의 ‘0.30 이상 통과’ 기준이 무의미함을 수식·분포로 입증",
-            "법률 고유어(‘위법성조각사유’, 사건번호 등)에서는 키워드 검색(BM25)이 압도적으로 빠르고(0.023s) 정확하며, 일상어 질문에서만 의미 검색(Dense)이 보조하도록 역할 분리"
+            "유사도 점수 밀집 현상 규명: Python(pandas)으로 127개 질의-청크 코사인 분포를 분석해 비관련 문서까지 0.7503–0.8861에 밀집해 단순 ‘0.30 임계값’이 무력화됨과 양방향 E5 순위 역전을 규명하고 비인과 평균 풀링으로 수정",
+            "법률 고유어(‘위법성조각사유’, 사건번호 등)에서는 키워드 검색(BM25)이 압도적으로 빠르고(0.023s) 정확하며, 일상어 질문에서는 E5 의미 검색과 RRF 순위 융합으로 보완"
           ]
         },
         {
           num: "03",
-          title: "시스템 아키텍처 — AI가 말을 지어내지 못하게 잡아주는 ‘근거 설계도’",
-          plain: "작은 AI에게 판례 전문을 통째로 던져주며 ‘요약해 줘’라고 하는 대신, 먼저 결정론적 규칙(SummaryEvidencePlanner)이 사건의 ‘쟁점·판결 결론·핵심 근거 문장’만 족집게처럼 발라낸 뒤 정돈된 형태로 전달합니다.",
-          tech: "OCR(Vision) → SQLite FTS5 BM25 + CoreML/ONNX E5 RRF 하이브리드 검색 → SummaryEvidencePlanner → 구조화 출력 검증 및 폴백 파이프라인으로 설계했습니다.",
-          diagram: `[교재 촬영 OCR / 질문] ──▶ [BM25 키워드 (0.023s) + E5 의미 벡터 RRF 결합]
+          title: "시스템 아키텍처 — UX 보호와 원시 모델 평가를 분리한 근거 추적 파이프라인",
+          plain: "작은 AI에게 판례 전문을 통째로 던져주며 자유 요약을 맡기는 대신, 결정론적 근거 선별기(SummaryEvidencePlanner)로 법리·사실·판단·주문(결론)의 완결 문장과 앞 문맥을 복원하고 UTF-16 원문 위치를 연결했습니다. 동시에 앱의 규칙 복구(폴백) 경로와 연구용 평가 경로를 분리해 1B 모델의 진짜 실패를 숨기지 않고 계측했습니다.",
+          tech: "Vision OCR → JudgmentParser(판시사항·판결요지·주문) → 320자 문장 경계 청킹 → BM25 + E5 RRF 하이브리드 검색 → SummaryEvidencePlanner & RAGGrounding → 서비스 규칙 폴백 / 연구 원시 평가 이중 경로로 설계했습니다.",
+          diagram: `[교재 촬영 OCR / 판결문 파싱] ──▶ [320자 문장 청킹 + BM25(0.023s) · E5 RRF 결합]
         │
         ▼
-[SummaryEvidencePlanner: 원문 쟁점 · 판시사항 · 주문(3/3) 핵심 문장 선별 (입력 50% 절감)]
+[SummaryEvidencePlanner: 법리·사실·판단·주문(입력 3/3) 완결 문장 및 앞 문맥 복원]
         │
-        ▼
-[온디바이스 생성 & 정형 인용 검증 ──(검증 미달 시 즉시 결정론적 원문 요약 폴백)──▶ 오답 복습 연동]`
+        ├─▶ [연구 평가 경로: 폴백 차단 → 1B 원시 출력·부정 반전·주문 누락(0/3) 정량 진단]
+        └─▶ [서비스 UX 경로: RAGGrounding 검증 + 규칙 폴백 방어 ──▶ 함정 OX · 오답 복습]`
         },
         {
           num: "04",
-          title: "4단계 대조 실험(Ablation) — 추측 대신 숫자로 증명한 설계",
-          plain: "검색 방식 3가지와 요약 방식 전후를 총 36회 이상 반복 비교했습니다. 그 결과 작은 AI 단독 생성에서는 9번 중 0번이던 정확한 근거 인용과 0건이던 판결 결론 보존을 플래너 도입 후 3건 모두 완벽히 복원했습니다.",
-          tech: "실측된 검색·요약 대조 결과와 기기 에너지 리포트 검증 경계입니다.",
+          title: "대조 실험 및 졸업논문 진단 — 추측 대신 숫자로 분리한 ‘검색 vs 1B 생성’ 병목",
+          plain: "총 36회 검색 분해 실험과 장문 요약·문맥 보존 실험을 수행한 결과, 입력 단계에 판결 결론(주문)을 3건 모두 정확히 넣어줘도(3/3) 1B 원시 생성 출력에서는 주문 보존이 0/3에 그치고 ‘소극’을 ‘변경 가능’으로 뒤집는 부정 반전과 동일 프롬프트 변동이 발생함을 입증했습니다. 즉, 원인이 검색 부족이 아니라 1B 생성기 용량 한계에 있음을 분리 진단하고 운영 앱의 규칙 폴백 근거를 확립했습니다.",
+          tech: "iOS 52건 XCTest · Python 7종 · 회귀 36/36 통과로 구현을 검증했으며, 시뮬레이터 탐색적 파일럿과 실기기 에너지 실측 경계를 엄격히 구분해 보고했습니다.",
           table: {
-            headers: ["검증 영역", "비교 대상 / 개선 전", "적용 구조 / 개선 후", "측정 출처 및 구분"],
+            headers: ["검증 영역", "비교 대상 / 개선 전", "적용 구조 / 실측 진단", "측정 출처 및 구분"],
             rows: [
-              ["검색 응답 지연 (36회)", "Hybrid 0.545–0.840 s", "BM25 단독 웜 0.023–0.062 s", "[벤치마크 실측] 정확 법률어 즉시 응답"],
-              ["판결 주문(결론) 보존", "1B 자유생성 0/3 (인용 0/9)", "SummaryEvidencePlanner 3/3 복원", "[요약 Ablation 실측] 입력 길이 50% 절감"],
-              ["KV 캐시 메모리", "258 MiB", "~80 MiB (-69%)", "[런타임 버퍼 계산 실측]"],
-              ["앱 전체 CPU / 메모리", "88.2% / 213 MB (Serious)", "~60% / ~120 MB (Fair 목표)", "[전: Xcode 실기기 실측 / 후: 설계 추정치]"]
+              ["검색 응답 지연 (36회)", "Hybrid 0.545–0.840 s", "BM25 단독 웜 0.023–0.062 s", "[시뮬레이터 벤치마크 실측]"],
+              ["입력 근거 · 주문 확보", "기존 제한 16.7% (주문 누락)", "입력 핵심 50.0% · 주문 3/3 확보", "[SummaryEvidencePlanner 입력 실측]"],
+              ["1B 원시 생성 출력", "인용 형식 0/9 · 부정 반전 포착", "출력 주문 0/3 (생성 병목 분리 입증)", "[폴백 차단 평가 실측 · 운영은 폴백 방어]"],
+              ["KV 캐시 메모리", "258 MiB", "~80 MiB (-69%)", "[런타임 버퍼 계산 실측 · SHA-256 검증]"]
             ]
           }
         }
@@ -686,61 +686,61 @@ export const PROJECTS = [
     en: {
       name: "STACK112",
       domain: "On-Device Legal Precedent Learning · Hybrid RAG",
-      status: "Live on the App Store (id6768943423)",
-      lens: "UNDERSTANDING OVER JUDGMENT · ZERO-DISTORTION LEGAL STUDY",
-      hook: "Dense court precedents overwhelm exam takers — yet small mobile AI models hallucinate rulings if left unchecked. STACK112 anchors every summary strictly in verified source sentences, 100% offline.",
-      summary: "Built for police-exam Korean court precedent study without cloud API costs or privacy leaks. Through a 36-run retrieval ablation study and a deterministic SummaryEvidencePlanner, STACK112 stops 1B-parameter model hallucinations and preserves 3/3 court dispositions.",
+      status: "Live on the App Store (id6768943423) · B.S. Thesis",
+      lens: "OUT → IN · COURT PRECEDENTS → GROUNDED STUDY",
+      hook: "Dense court precedents overwhelm exam takers — yet tiny mobile LLMs flip legal polarity or omit rulings. STACK112 anchors every snippet to UTF-16 source spans offline.",
+      summary: "Built for offline Korean court precedent study with zero cloud fees or data leaks. By isolating an unassisted research path from UX fallback guards, our thesis proved that SummaryEvidencePlanner secures 3/3 input rulings (16.7%→50.0% core coverage) while pinpointing raw 1B generation drift (0/3 output verdicts & polarity flips).",
       metrics: [
-        "36-Run Retrieval Ablation: BM25 warm 0.023–0.062s vs Hybrid 0.545–0.840s",
-        "SummaryEvidencePlanner: Restored 3/3 court dispositions while cutting input length 50%",
-        "On-Device Llama 3.2 1B Q4 KV Cache: 258 MiB → ~80 MiB (-69%)"
+        "Input vs Output Isolated: 3/3 input rulings secured (50.0% core) vs raw 1B output 0/3 & polarity flip diagnosed",
+        "36-Run Retrieval Ablation: BM25 warm 0.023–0.062s vs Hybrid 0.545–0.840s · 36/36 regression tests",
+        "On-Device Llama 3.2 1B Q4 KV Cache: 258 MiB → ~80 MiB (-69%) · Zero external data transmission"
       ],
       specs: [
-        { dt: "Release Status", dd: "Live on App Store", tag: "[100% Offline Precedent Study]" },
-        { dt: "Search Latency", dd: "0.023s (BM25) vs 0.545s+", tag: "[36-Run Ablation Measured]" },
-        { dt: "Disposition Recall", dd: "0/3 → 3/3 Restored", tag: "[SummaryEvidencePlanner Measured]" },
-        { dt: "KV Cache Footprint", dd: "258 → ~80 MiB (-69%)", tag: "[2,048 Context Window Tuning]" }
+        { dt: "Release & Study", dd: "App Store · B.S. Thesis", tag: "[100% Offline Precedent Study]" },
+        { dt: "Search Latency", dd: "0.023s vs 0.545s+", tag: "[36-Run BM25 vs Hybrid Measured]" },
+        { dt: "Input vs 1B Output", dd: "Input 3/3 · Output 0/3", tag: "[Generator Bottleneck Isolated]" },
+        { dt: "KV Cache & Trust", dd: "258 → ~80 MiB (-69%)", tag: "[SHA-256 Verified · Zero Upload]" }
       ],
-      heroCaptionLeft: "STACK112 — Connecting textbook OCR scan, hybrid retrieval, faithful evidence notes, and review quizzes",
+      heroCaptionLeft: "STACK112 — Connecting OCR scan, hybrid retrieval, UTF-16 source tracing, and trap-pattern OX review",
       heroCaptionRight: "SwiftUI + SQLite FTS5 (BM25) + E5 Dense Vectors + llama.cpp (1B Q4_K_M)",
       steps: [
         {
           num: "01",
-          title: "Problem Definition — Offline Study Without Hallucinated Law",
-          plain: "Uploading scanned study notes to cloud servers adds cost and fails on subways — yet raw 1-billion-parameter mobile LLMs drop final court verdicts or invent citations when summarizing long rulings.",
-          tech: "Designed a fully offline iOS hybrid RAG pipeline guaranteeing faithful statutory and disposition grounding."
+          title: "Problem Definition — Offline Legal Study Without Hidden Distortion",
+          plain: "Uploading study notes to cloud APIs creates cost and privacy risk — yet unguarded 1B mobile LLMs can flip a court's negative holding ('cannot modify') into the exact opposite ('may modify') or silently drop final verdicts.",
+          tech: "After prototyping FastAPI + PostgreSQL/pgvector, pivoted via ADR 0001 to a zero-server on-device RAG architecture guaranteeing privacy, SHA-256 model integrity, and source traceability."
         },
         {
           num: "02",
           title: "How It Works — First-Principles Transformer & Embedding Analysis",
-          plain: "Drawing on our own from-scratch 135-line NumPy and 214-line C++ Transformer implementations, we diagnosed both KV-cache memory bloat and dense-embedding score clustering.",
-          tech: "Proved that 127 precedent cosine scores in E5 clustered tightly in [0.7503, 0.8861], rendering naive 0.30 similarity cutoffs useless, and shrank llama.cpp KV buffers from 258 MiB to ~80 MiB (-69%)."
+          plain: "Drawing on our own from-scratch 135-line Python and 214-line C++ Transformer implementations, we cut KV memory bloat by 69% and diagnosed dense-embedding clustering.",
+          tech: "Analyzed 127 precedent cosine scores with Python (pandas), proving non-relevant chunks clustered in [0.7503, 0.8861] (defeating naive 0.30 cutoffs) and fixing bidirectional E5 mean pooling."
         },
         {
           num: "03",
-          title: "Architecture — Deterministic SummaryEvidencePlanner",
-          plain: "Instead of letting a tiny LLM improvise over raw pages, a deterministic planner extracts the issue, reasoning, and final court disposition first — cutting input size in half and guaranteeing factual safety.",
-          tech: "Vision OCR → FTS5 BM25 + E5 RRF Hybrid Search → SummaryEvidencePlanner → Citation Validator & Fallback.",
-          diagram: `[Textbook OCR / Query] ──▶ [BM25 Lexical (0.023s) + E5 Vector RRF Fusion]
+          title: "Architecture — Separating UX Safety from Raw Model Evaluation",
+          plain: "A deterministic planner restores complete issue, reasoning, and verdict sentences with UTF-16 source anchors, while an isolated evaluation path measures raw 1B outputs without letting UX fallbacks mask failures.",
+          tech: "Vision OCR → JudgmentParser → 320-char sentence chunking → BM25 + E5 RRF Hybrid Search → SummaryEvidencePlanner & RAGGrounding → dual UX fallback / raw research paths.",
+          diagram: `[OCR Scan / Ruling Parser] ──▶ [320-char Chunking + BM25 (0.023s) · E5 RRF Fusion]
         │
         ▼
-[SummaryEvidencePlanner: Isolates Issue · Holding · Disposition (3/3) · -50% Input]
+[SummaryEvidencePlanner: Complete Issue · Holding · Disposition (3/3 at Input)]
         │
-        ▼
-[On-Device Generation & Citation Gate ──(Deterministic Fallback on Mismatch)──▶ Review Loop]`
+        ├─▶ [Research Path: No Fallback → Isolates 1B Output 0/3 & Polarity Reversal]
+        └─▶ [Production UX: RAGGrounding + Rule Fallback ──▶ Trap OX & Weak Review]`
         },
         {
           num: "04",
-          title: "Ablation Evidence — Measured Gains & Explicit Boundaries",
-          plain: "Across 36 retrieval runs and 9 structured summary evaluations, free 1B generation scored 0/9 structured citations and 0/3 verdicts; our planner restored 3/3 verdicts reliably.",
-          tech: "Pre-optimization device Energy Report vs post-optimization design estimates are strictly separated below.",
+          title: "Thesis Evidence — Isolating Retrieval vs 1B Generator Bottlenecks",
+          plain: "Even when all 3/3 court dispositions were verified present in the model input (core retention 16.7%→50.0%), raw 1B output still retained 0/3 verdicts and exhibited polarity reversal — proving the bottleneck sits in the 1B generator rather than retrieval.",
+          tech: "Verified by 52 iOS XCTests, 7 Python regression suites, and 36/36 end-to-end checks; simulator pilot observations are kept strictly separate from physical-device claims.",
           table: {
-            headers: ["Evaluation Dimension", "Baseline / Before", "Engineered System / After", "Verification Boundary"],
+            headers: ["Evaluation Dimension", "Baseline / Before", "Engineered System / Diagnosis", "Verification Boundary"],
             rows: [
-              ["Retrieval Latency (36 runs)", "Hybrid 0.545–0.840 s", "BM25 Warm 0.023–0.062 s", "[Measured] Exact legal term lookup"],
-              ["Verdict Disposition Fidelity", "1B Free Gen: 0/3 (0/9 cites)", "SummaryEvidencePlanner: 3/3", "[Measured] -50% input tokens"],
-              ["KV Cache Buffer", "258 MiB", "~80 MiB (-69%)", "[Measured Buffer Allocation]"],
-              ["App CPU / Memory Thermal", "88.2% / 213 MB (Serious)", "~60% / ~120 MB (Fair target)", "[Before: Device Measured / After: Estimate]"]
+              ["Retrieval Latency (36 runs)", "Hybrid 0.545–0.840 s", "BM25 Warm 0.023–0.062 s", "[Simulator Benchmark Measured]"],
+              ["Input Evidence & Verdicts", "Capped 16.7% (verdicts dropped)", "50.0% core · 3/3 verdicts at input", "[SummaryEvidencePlanner Input]"],
+              ["Raw 1B Generated Output", "0/9 citations · polarity flip caught", "0/3 output verdicts (bottleneck isolated)", "[No-Fallback Research Path]"],
+              ["KV Cache Buffer", "258 MiB", "~80 MiB (-69%)", "[Measured Buffer · SHA-256 Checked]"]
             ]
           }
         }

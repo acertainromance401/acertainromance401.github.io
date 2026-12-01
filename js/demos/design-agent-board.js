@@ -214,22 +214,22 @@ export function mountDesignAgentInstrument(mountEl, lang) {
 
     const vertexDots = AXES.map((ax, i) => {
       const [x, y] = octPoint(cx, cy, (vec[ax.id] / 100) * maxR, i);
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#faf8f4" stroke="#c82d14" stroke-width="1.5"/>`;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#f5f5f7" stroke="#c82342" stroke-width="1.5"/>`;
     }).join("");
 
     // Negative boundary repulsion markers
     const negDots = negatives.slice(-3).map((neg) => {
       const [x, y] = octPoint(cx, cy, ((neg.chromaEnergy ?? 50) / 100) * maxR, 2);
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="rgba(200,45,20,0.22)" stroke="#c82d14" stroke-dasharray="2 2"/>`;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="rgba(200,35,66,0.22)" stroke="#c82342" stroke-dasharray="2 2"/>`;
     }).join("");
 
     return `
       <svg viewBox="0 0 340 304" style="width:100%; height:auto;" role="img" aria-label="8-axis personal taste octagon radar">
         ${rings}
         ${spokes}
-        <polygon points="${bandOuterPts}" fill="rgba(244,241,234,0.08)" stroke="rgba(244,241,234,0.38)" stroke-dasharray="4 3" stroke-width="1.2"/>
-        ${useBimodal && presetKey === "bimodal" ? `<polygon points="${bandSecondaryPts}" fill="rgba(200,45,20,0.12)" stroke="#c82d14" stroke-dasharray="3 3" stroke-width="1.2"/>` : ""}
-        <polygon points="${currentPts}" fill="rgba(200,45,20,0.24)" stroke="#faf8f4" stroke-width="1.8"/>
+        <polygon points="${bandOuterPts}" fill="rgba(242,242,244,0.08)" stroke="rgba(242,242,244,0.38)" stroke-dasharray="4 3" stroke-width="1.2"/>
+        ${useBimodal && presetKey === "bimodal" ? `<polygon points="${bandSecondaryPts}" fill="rgba(200,35,66,0.14)" stroke="#c82342" stroke-dasharray="3 3" stroke-width="1.2"/>` : ""}
+        <polygon points="${currentPts}" fill="rgba(200,35,66,0.26)" stroke="#f5f5f7" stroke-width="1.8"/>
         ${negDots}
         ${vertexDots}
       </svg>
@@ -240,11 +240,11 @@ export function mountDesignAgentInstrument(mountEl, lang) {
     const lum = vec.luminanceTone;
     const isLight = lum >= 54;
     const bgL = Math.round(6 + (lum / 100) * 88);
-    const bgHex = isLight ? `hsl(40, 14%, ${Math.max(84, bgL)}%)` : `hsl(220, 10%, ${Math.min(18, bgL)}%)`;
-    const fgHex = isLight ? "#0d0d0c" : "#f4f1ea";
-    const mutedHex = isLight ? "#57544d" : "#9a968d";
-    const accentSat = Math.round(12 + (vec.chromaEnergy / 100) * 78);
-    const accentHex = `hsl(9, ${accentSat}%, ${isLight ? 43 : 52}%)`;
+    const bgHex = isLight ? `hsl(220, 10%, ${Math.max(88, bgL)}%)` : `hsl(225, 14%, ${Math.min(16, bgL)}%)`;
+    const fgHex = isLight ? "#0b0c0f" : "#f2f2f4";
+    const mutedHex = isLight ? "#555863" : "#9396a1";
+    const accentSat = Math.round(18 + (vec.chromaEnergy / 100) * 68);
+    const accentHex = `hsl(348, ${accentSat}%, ${isLight ? 30 : 48}%)`;
     const pad = (0.85 + (vec.whitespaceOpenness / 100) * 1.45).toFixed(2);
     const titleSize = (1.05 + (vec.typeScaleContrast / 100) * 1.15).toFixed(2);
     const radius = Math.round((vec.geometricCurvature / 100) * 18);
@@ -383,7 +383,7 @@ export function mountDesignAgentInstrument(mountEl, lang) {
             <div class="da-radar-legend">
               <span><i class="da-legend-dot" style="background:#faf8f4;"></i>${lang === "ko" ? "현재 조정 벡터" : "Active Vector"}</span>
               <span><i class="da-legend-dot" style="background:rgba(244,241,234,0.45);"></i>${lang === "ko" ? "1차 허용 밴드" : "Primary Band"}</span>
-              ${useBimodal && presetKey === "bimodal" ? `<span><i class="da-legend-dot" style="background:#c82d14;"></i>${lang === "ko" ? "2차 양봉 클러스터" : "Bimodal Cluster #2"}</span>` : ""}
+              ${useBimodal && presetKey === "bimodal" ? `<span><i class="da-legend-dot" style="background:#c82342;"></i>${lang === "ko" ? "2차 양봉 클러스터" : "Bimodal Cluster #2"}</span>` : ""}
             </div>
           </div>
 

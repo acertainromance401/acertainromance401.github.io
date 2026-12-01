@@ -4,10 +4,11 @@
 > **Studio:** MardyBum (Independent Product Studio · Sole Proprietorship)  
 > **Founder & Engineer:** Jaehyun Im (`@acertainromance401`)
 
-말로 표현되지 않은 감각, 감정, 취향, 불편함을 기술과 디자인으로 구체화하는 독립 프로덕트 스튜디오 **MardyBum**의 공식 인터랙티브 웹사이트입니다.
+세상의 전문 지식과 말 없는 개인의 감각을 왜곡 없이 번역하는 독립 프로덕트 스튜디오 **MardyBum**의 공식 인터랙티브 웹사이트입니다.  
+(`Cool Architectural Stone × Obsidian Black × Deep Oxblood / Luminous Ruby Burgundy` 아키텍처 V4)
 
 ## 구성 페이지
-- `index.html` — 스튜디오 대표 홈 (3단 변신 Three.js 3D 조형물 히어로, MardyBum 출발점 3막 철학·관점 대비 스위치·스크롤 SVG 연결선·6종 철학 매핑, 6종 스포트라이트 & 호버 프리뷰 디렉토리, 3대 디비전, `DESIGN Agent` 하이라이트)
+- `index.html` — 스튜디오 대표 홈 (3단 변신 Three.js 3D 조형물 히어로, 양방향 번역가 철학 & 드래그형 광학 번역 스캐너, 6종 광학 조준선 스포트라이트 & 번역 벡터 색인, 디비전 번역 비율 바 & 라이브 8축 `DESIGN Agent` 계측기 & 6대 원칙)
 - `products/weashion.html` — `WEASHION` (C++17 Bullet3 독립 BVH 3D 가상 피팅 + Three.js 인터랙티브 계측기)
 - `products/yugen.html` — `YUGEN · SentiVision` (249표본 3D RGB 색채-감정 공간 + 누수 검증 시뮬레이터)
 - `products/rival.html` — `RIVAL` (라운드 경계 적응형 복싱 AI 샌드박스)

@@ -33,33 +33,33 @@ export function mountHeroField(container) {
   const origNorm = baseGeo.attributes.normal.array.slice();
 
   const alabasterMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0xdad5ca),
-    roughness: 0.36,
-    metalness: 0.06,
-    clearcoat: 0.22,
-    clearcoatRoughness: 0.34,
+    color: new THREE.Color(0xdcdddf),
+    roughness: 0.34,
+    metalness: 0.1,
+    clearcoat: 0.26,
+    clearcoatRoughness: 0.3,
     transparent: true,
     opacity: 1.0
   });
 
   // Crisp analytical wireframe overlay (Mode 1) — depthWrite: false prevents invisible depth-buffer punching in Mode 0
   const wireMat = new THREE.MeshBasicMaterial({
-    color: 0xf4f1ea,
+    color: 0xf2f2f4,
     wireframe: true,
     transparent: true,
     opacity: 0.0,
     depthWrite: false
   });
 
-  // Custom Fresnel optical crystal shell shader (Mode 2 — luminous glass rim around transparent form)
+  // Custom Fresnel optical crystal shell shader (Mode 2 — luminous platinum rim + ruby-burgundy refraction)
   const fresnelMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     uniforms: {
       uOpacity: { value: 0.0 },
-      uRimColor: { value: new THREE.Color(0xf4efe4) },
-      uAccentColor: { value: new THREE.Color(0xd93b1f) }
+      uRimColor: { value: new THREE.Color(0xf2f2f6) },
+      uAccentColor: { value: new THREE.Color(0xc82342) }
     },
     vertexShader: `
       varying vec3 vNormalView;
@@ -93,7 +93,7 @@ export function mountHeroField(container) {
   // Luminous inner core spine running down the exact centerline of the sculpture (revealed in Mode 2)
   const coreGeo = new THREE.TorusKnotGeometry(0.98, 0.046, 260, 18, 2, 3);
   const coreMat = new THREE.MeshBasicMaterial({
-    color: 0xfff5e8,
+    color: 0xfdf5f7,
     transparent: true,
     opacity: 0.0,
     depthWrite: false
@@ -101,7 +101,7 @@ export function mountHeroField(container) {
 
   const coreHaloGeo = new THREE.TorusKnotGeometry(0.98, 0.105, 220, 18, 2, 3);
   const coreHaloMat = new THREE.MeshBasicMaterial({
-    color: 0xd93b1f,
+    color: 0xc82342,
     transparent: true,
     opacity: 0.0,
     blending: THREE.AdditiveBlending,
@@ -121,7 +121,7 @@ export function mountHeroField(container) {
 
   // Architectural orbital calibration rings (hidden in Mode 0, crisp in Mode 1, whisper-quiet in Mode 2)
   const outerRingMat = new THREE.MeshBasicMaterial({
-    color: 0xf4f1ea,
+    color: 0xf2f2f4,
     transparent: true,
     opacity: 0.0
   });
@@ -129,7 +129,7 @@ export function mountHeroField(container) {
   outerRing.rotation.x = Math.PI * 0.42;
 
   const innerRingMat = new THREE.MeshBasicMaterial({
-    color: 0xc82d14,
+    color: 0xc82342,
     transparent: true,
     opacity: 0.0
   });
@@ -151,7 +151,7 @@ export function mountHeroField(container) {
   const moteGeo = new THREE.BufferGeometry();
   moteGeo.setAttribute("position", new THREE.BufferAttribute(motePositions, 3));
   const moteMat = new THREE.PointsMaterial({
-    color: 0xf4efe4,
+    color: 0xf2f2f5,
     size: 0.026,
     transparent: true,
     opacity: 0.3,
@@ -164,19 +164,19 @@ export function mountHeroField(container) {
   scene.add(sculptureGroup);
 
   // Dynamic Chiaroscuro Museum Lighting
-  const ambient = new THREE.AmbientLight(0x1a1b1f, 0.16);
+  const ambient = new THREE.AmbientLight(0x181920, 0.16);
   scene.add(ambient);
 
-  const cursorKey = new THREE.PointLight(0xfff1dc, 28, 12.5, 1.75);
+  const cursorKey = new THREE.PointLight(0xf6f6fa, 28, 12.5, 1.75);
   cursorKey.position.set(1.6, 1.1, 2.8);
   scene.add(cursorKey);
 
-  const orbMat = new THREE.MeshBasicMaterial({ color: 0xf7efe0, transparent: true, opacity: 0.92 });
+  const orbMat = new THREE.MeshBasicMaterial({ color: 0xf6f6fa, transparent: true, opacity: 0.92 });
   const orbMesh = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 16), orbMat);
   orbMesh.position.set(1.65, 0.8, 1.2);
   scene.add(orbMesh);
 
-  const rimLight = new THREE.DirectionalLight(0xc82d14, 1.85);
+  const rimLight = new THREE.DirectionalLight(0xc82342, 2.05);
   rimLight.position.set(-3.5, -1.6, -1.4);
   scene.add(rimLight);
 

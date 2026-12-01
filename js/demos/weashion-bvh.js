@@ -140,7 +140,7 @@ export function mountWeashionInstrument(mountEl, lang) {
     const key = new THREE.DirectionalLight(0xfff7ec, 1.8);
     key.position.set(2.2, 2.5, 4);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xc82d14, 0.9);
+    const rim = new THREE.DirectionalLight(0xc82342, 0.95);
     rim.position.set(-2.8, -1.5, 1.5);
     scene.add(rim);
     scene.add(new THREE.AmbientLight(0x3a3d42, 0.85));
@@ -190,8 +190,8 @@ export function mountWeashionInstrument(mountEl, lang) {
       bvhGroup.add(seg);
     };
     addBvh(2.68, 2.18, 0.72, 0, 0, 0.16, 0xfaf8f4);
-    addBvh(0.95, 0.85, 0.56, -0.68, 0.36, 0.24, 0xc82d14);
-    addBvh(0.95, 0.85, 0.56, 0.68, 0.36, 0.24, 0xc82d14);
+    addBvh(0.95, 0.85, 0.56, -0.68, 0.36, 0.24, 0xc82342);
+    addBvh(0.95, 0.85, 0.56, 0.68, 0.36, 0.24, 0xc82342);
     rootGroup.add(bvhGroup);
 
     let dragging = false;

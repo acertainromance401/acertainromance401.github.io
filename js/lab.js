@@ -56,12 +56,12 @@ function mountMiniGlobe(canvasWrap) {
 
   // City pulse beacons (Seoul, Tokyo, London, New York, Cairo, Sydney — 10-language RTL nod)
   const cities = [
-    [37.56, 126.97, 0xc82d14],
-    [35.67, 139.65, 0xf4f1ea],
-    [51.50, -0.12, 0xf4f1ea],
-    [40.71, -74.00, 0xc82d14],
-    [30.04, 31.23, 0xf4f1ea],
-    [-33.86, 151.20, 0xf4f1ea]
+    [37.56, 126.97, 0xc82342],
+    [35.67, 139.65, 0xf2f2f4],
+    [51.50, -0.12, 0xf2f2f4],
+    [40.71, -74.00, 0xc82342],
+    [30.04, 31.23, 0xf2f2f4],
+    [-33.86, 151.20, 0xf2f2f4]
   ];
 
   cities.forEach(([lat, lon, hex]) => {
@@ -72,7 +72,7 @@ function mountMiniGlobe(canvasWrap) {
     const y = r * Math.cos(phi);
     const z = r * Math.sin(phi) * Math.sin(theta);
     const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(hex === 0xc82d14 ? 0.055 : 0.04, 14, 14),
+      new THREE.SphereGeometry(hex === 0xc82342 ? 0.055 : 0.04, 14, 14),
       new THREE.MeshBasicMaterial({ color: hex })
     );
     dot.position.set(x, y, z);
@@ -146,7 +146,7 @@ function renderLab(lang) {
         if (!targets.includes(tp.id)) return "";
         const y2 = 34 + tIdx * 48;
         const active = idx === activeNodeIdx;
-        return `<path d="M 210 ${y1} C 310 ${y1}, 330 ${y2}, 426 ${y2}" fill="none" stroke="${active ? "#c82d14" : "#2f3238"}" stroke-width="${active ? "2.2" : "1"}" opacity="${active ? "1" : "0.48"}"/>`;
+        return `<path d="M 210 ${y1} C 310 ${y1}, 330 ${y2}, 426 ${y2}" fill="none" stroke="${active ? "#c82342" : "#2f323a"}" stroke-width="${active ? "2.2" : "1"}" opacity="${active ? "1" : "0.48"}"/>`;
       }).join("");
     }).join("");
 
@@ -155,8 +155,8 @@ function renderLab(lang) {
       const active = idx === activeNodeIdx;
       return `
         <g style="cursor:pointer" data-svg-node="${idx}">
-          <circle cx="204" cy="${y}" r="${active ? 5 : 3}" fill="${active ? "#c82d14" : "#6b6860"}"/>
-          <text x="192" y="${y + 4}" text-anchor="end" fill="${active ? "#faf8f4" : "#969289"}" font-size="11.5" font-family="ui-monospace, Menlo, monospace">${n.id}</text>
+          <circle cx="204" cy="${y}" r="${active ? 5 : 3}" fill="${active ? "#c82342" : "#686c77"}"/>
+          <text x="192" y="${y + 4}" text-anchor="end" fill="${active ? "#f5f5f7" : "#9396a1"}" font-size="11.5" font-family="ui-monospace, Menlo, monospace">${n.id}</text>
         </g>
       `;
     }).join("");
@@ -166,8 +166,8 @@ function renderLab(lang) {
       const hit = linkedIds.includes(tp.id);
       return `
         <g>
-          <circle cx="432" cy="${y}" r="${hit ? 5 : 3}" fill="${hit ? "#faf8f4" : "#4a4d52"}"/>
-          <text x="444" y="${y + 4}" fill="${hit ? "#faf8f4" : "#8b877f"}" font-size="11.5" font-weight="${hit ? "700" : "400"}" font-family="ui-monospace, Menlo, monospace">${tp.id}</text>
+          <circle cx="432" cy="${y}" r="${hit ? 5 : 3}" fill="${hit ? "#f5f5f7" : "#484b55"}"/>
+          <text x="444" y="${y + 4}" fill="${hit ? "#f5f5f7" : "#898c97"}" font-size="11.5" font-weight="${hit ? "700" : "400"}" font-family="ui-monospace, Menlo, monospace">${tp.id}</text>
         </g>
       `;
     }).join("");

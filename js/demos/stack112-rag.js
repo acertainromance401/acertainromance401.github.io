@@ -81,20 +81,20 @@ export function mountStack112Instrument(mountEl, lang) {
       </div>
 
       <div class="inst-diff">
-        <div class="inst-diff__pane" style="opacity:${usePlanner ? 0.56 : 1}; border-color:${!usePlanner ? "#c82d14" : "rgba(244,241,234,0.16)"};">
+        <div class="inst-diff__pane" style="opacity:${usePlanner ? 0.56 : 1}; border-color:${!usePlanner ? "#c82342" : "rgba(242,242,244,0.16)"};">
           <div class="inst-diff__head">${lang === "ko" ? "1B Q4 단독 자유 생성 (폴백 차단 연구 경로)" : "Raw 1B Q4 Generation (Unassisted Research Path)"}</div>
-          <p style="color:#cbc6bc; line-height:1.62;">
+          <p style="color:#c9ccd4; line-height:1.62;">
             ${lang === "ko"
-              ? "“성폭력처벌법 관련 사건으로 통신매체를 이용한 행위에 대해 법원이 심리하였다…”<br><span style='color:#e25d42; font-family:var(--font-mono); font-size:0.77rem;'>→ 핵심 쟁점 일반화 손실 · 원시 출력 주문 보존 0/3 · 정형 인용 0/9</span>"
-              : "“The court reviewed an offense involving communication media under the Act…”<br><span style='color:#e25d42; font-family:var(--font-mono); font-size:0.77rem;'>→ Lost specific holding · Raw 1B disposition recall 0/3 · Citations 0/9</span>"}
+              ? "원문 입력: “기존 의무를 변경·창설할 수 있는지 여부: <strong>소극</strong>”<br>1B 원시 출력: “제64조에 따라 내용을 <strong>변경할 수 있다</strong>”는 취지<br><span style='color:#e24360; font-family:var(--font-mono); font-size:0.77rem;'>→ 부정 판단 극성 반전 · 원시 출력 주문 보존 0/3 · 정형 인용 0/9</span>"
+              : "Source input: “Whether existing obligations may be altered/created: <strong>Negative</strong>”<br>Raw 1B output: “May <strong>alter</strong> terms under Art. 64…”<br><span style='color:#e24360; font-family:var(--font-mono); font-size:0.77rem;'>→ Legal polarity flipped · Raw 1B disposition recall 0/3 · Citations 0/9</span>"}
           </p>
         </div>
-        <div class="inst-diff__pane" style="opacity:${usePlanner ? 1 : 0.6}; border-color:${usePlanner ? "#faf8f4" : "rgba(244,241,234,0.16)"};">
+        <div class="inst-diff__pane" style="opacity:${usePlanner ? 1 : 0.6}; border-color:${usePlanner ? "#f5f5f7" : "rgba(242,242,244,0.16)"};">
           <div class="inst-diff__head">${lang === "ko" ? "SummaryEvidencePlanner + RAGGrounding + 규칙 폴백" : "SummaryEvidencePlanner + RAGGrounding + Rule Fallback"}</div>
-          <p style="color:#f4f1ea; line-height:1.62;">
+          <p style="color:#f2f2f4; line-height:1.62;">
             ${lang === "ko"
-              ? "<strong>[핵심 쟁점]</strong> 전자금융거래 ‘송금메모’가 제13조의 ‘통신매체’에 해당하는지 여부 (적극)<br><strong>[판결 주문]</strong> 원문 주문 3/3 입력 확보 후 미검증 생성 시 규칙 기반 폴백 보충<br><span style='color:#d6d1c7; font-family:var(--font-mono); font-size:0.77rem;'>→ 입력 핵심 보존 16.7% → 50.0% · 생성 병목 정량 분리 후 출시</span>"
-              : "<strong>[Core Issue]</strong> Whether bank-transfer 'remittance memo' constitutes 'communication media' under Art. 13<br><strong>[Disposition]</strong> 3/3 verbatim rulings extracted into input; rule fallback guards raw 1B drift<br><span style='color:#d6d1c7; font-family:var(--font-mono); font-size:0.77rem;'>→ Input retention 16.7% → 50.0% · Generation bottleneck isolated</span>"}
+              ? "<strong>[원문 근거 E0]</strong> 대법원 2026으552 · UTF-16 원문 위치 연결 · 앞 문맥 복원<br><strong>[판결 주문]</strong> 입력 단계 주문 3/3 확보 · 1B 생성 출력(0/3) 한계 분리 후 규칙 폴백 방어<br><span style='color:#c9ccd4; font-family:var(--font-mono); font-size:0.77rem;'>→ 입력 핵심 포함률 16.7% → 50.0% · 검색 vs 1B 생성 병목 정량 분리</span>"
+              : "<strong>[Source Anchor E0]</strong> Case 2026Eu552 · UTF-16 span locked · preceding context restored<br><strong>[Disposition]</strong> 3/3 verdicts preserved at input; raw 1B output bottleneck (0/3) guarded by fallback<br><span style='color:#c9ccd4; font-family:var(--font-mono); font-size:0.77rem;'>→ Input core retention 16.7% → 50.0% · Retrieval vs 1B bottleneck isolated</span>"}
           </p>
         </div>
       </div>
